@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>极客前沿纪事报 · 2026-12-16 · 第 148 期</title>
+<meta name="author" content="Kami">
+<meta name="description" content="Google 发布面向分类和工具路由的 Gemini Decision 2，Sakana 开源编程智能体的核心引擎和命令行工具。Qwen Code 加入多会话监看，Go 团队的 AI 投稿规则登上 Hacker News 热榜。中国大陆用户可在兼容设备上使用 Apple 智能，Mac 文件管理器 Totum Commander 新增侧边抽屉。">
+<meta name="keywords" content="每日新闻, Apple, 大模型, 智能体, AI编程, 独立开发, Kami">
+<meta name="generator" content="Kami">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<style>
+  @font-face {
+    font-family: "TsangerJinKai02";
+    src: url("https://cdn.jsdelivr.net/gh/tw93/Kami@main/assets/fonts/TsangerJinKai02-W04.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "TsangerJinKai02";
+    src: url("https://cdn.jsdelivr.net/gh/tw93/Kami@main/assets/fonts/TsangerJinKai02-W05.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --serif: "TsangerJinKai02", "Source Han Serif SC", "Source Han Serif CN", "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+    --sans: var(--serif);
+    --mono: "JetBrains Mono", "SF Mono", Consolas, "TsangerJinKai02", monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html, body {
+    background-color: var(--parchment);
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 11pt;
+    line-height: 1.55;
+    letter-spacing: 0.3pt;
+  }
+
+  body {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 36px 32px 80px 32px;
+  }
+
+  /* Top Navigation */
+  .top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 0.5px solid var(--border);
+    font-size: 9.5pt;
+  }
+  .back-link {
+    color: var(--stone);
+    text-decoration: none;
+  }
+  .back-link:hover {
+    color: var(--brand);
+    text-decoration: underline;
+  }
+  .site-title {
+    color: var(--dark-warm);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  /* Masthead */
+  .masthead {
+    margin-bottom: 24px;
+  }
+  .masthead-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 9pt;
+    color: var(--brand);
+    letter-spacing: 1.5pt;
+    font-weight: 500;
+    margin-bottom: 8px;
+    font-family: var(--mono);
+  }
+  .masthead-title {
+    font-size: 25pt;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--near-black);
+    margin-bottom: 12px;
+    letter-spacing: 0.5pt;
+  }
+  .masthead-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 9.5pt;
+    color: var(--stone);
+    padding: 8px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 0.5px solid var(--border-soft);
+  }
+  .masthead-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .issue-badge {
+    background: var(--tag-bg);
+    color: var(--brand);
+    padding: 1px 7px;
+    border-radius: 3px;
+    font-size: 8.5pt;
+    font-weight: 500;
+  }
+
+  /* Editorial Lead */
+  .editorial-lead {
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--brand);
+    border-radius: 4px;
+    padding: 18px 22px;
+    margin: 28px 0 32px 0;
+  }
+  .lead-header {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .lead-label {
+    font-size: 10pt;
+    font-weight: 500;
+    color: var(--brand);
+    letter-spacing: 0.8pt;
+  }
+  .lead-sub {
+    font-size: 8pt;
+    color: var(--stone);
+    font-family: var(--mono);
+    letter-spacing: 1pt;
+  }
+  .lead-text {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    line-height: 1.55;
+    margin: 0;
+    text-align: justify;
+  }
+
+  /* Quick Table of Contents */
+  .quick-index {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 24px;
+    margin-bottom: 36px;
+  }
+  .index-caption {
+    font-size: 9pt;
+    font-weight: 500;
+    color: var(--olive);
+    letter-spacing: 1pt;
+    margin-bottom: 12px;
+  }
+  .index-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 10px 20px;
+  }
+  .index-link {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    color: var(--dark-warm);
+    text-decoration: none;
+    font-size: 9.5pt;
+    line-height: 1.45;
+  }
+  .index-link:hover {
+    color: var(--brand);
+  }
+  .index-num {
+    font-family: var(--mono);
+    font-size: 8.5pt;
+    color: var(--brand);
+    font-weight: 500;
+  }
+
+  /* Editorial Digest Stream */
+  .digest-stream {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .digest-entry {
+    padding-bottom: 36px;
+    margin-bottom: 38px;
+    border-bottom: 0.5px solid var(--border-soft);
+  }
+  .digest-entry:last-child {
+    border-bottom: none;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+  }
+
+  .entry-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .entry-num {
+    font-family: var(--mono);
+    font-size: 13pt;
+    font-weight: 500;
+    color: var(--brand);
+    line-height: 1;
+  }
+  .tag-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    background: var(--tag-bg);
+    color: var(--brand);
+    font-size: 8pt;
+    font-weight: 500;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-family: var(--mono);
+  }
+
+  .entry-title {
+    font-size: 15pt;
+    font-weight: 500;
+    color: var(--near-black);
+    line-height: 1.35;
+    margin-bottom: 12px;
+  }
+  .entry-title a {
+    color: var(--near-black);
+    text-decoration: none;
+  }
+  .entry-title a:hover {
+    color: var(--brand);
+    text-decoration: underline;
+  }
+
+  .entry-body {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.55;
+    margin-bottom: 16px;
+    text-align: justify;
+  }
+
+  .entry-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 8.5pt;
+    color: var(--stone);
+    padding-top: 10px;
+    border-top: 0.5px dashed var(--border-soft);
+  }
+  .source-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .source-label {
+    color: var(--olive);
+    font-weight: 500;
+  }
+  .source-link {
+    color: var(--brand);
+    text-decoration: none;
+    font-family: var(--mono);
+  }
+  .source-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Issue Navigation Footer */
+  .issue-pagination {
+    margin-top: 48px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 0.5px solid var(--border-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 9.5pt;
+  }
+  .page-link {
+    color: var(--brand);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .page-link:hover {
+    text-decoration: underline;
+  }
+  .page-link.archive {
+    text-align: center;
+    color: var(--dark-warm);
+  }
+  .page-link.archive:hover {
+    color: var(--brand);
+  }
+  .page-link.next {
+    text-align: right;
+  }
+  .page-link.disabled {
+    color: var(--stone);
+    cursor: default;
+    text-decoration: none;
+  }
+  .link-caption {
+    font-size: 8pt;
+    color: var(--stone);
+    font-family: var(--mono);
+    text-transform: uppercase;
+  }
+  .link-text {
+    font-size: 9.5pt;
+    font-weight: 500;
+  }
+
+  /* Site Footer */
+  .site-footer {
+    margin-top: 36px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9pt;
+    color: var(--stone);
+  }
+  .site-footer a {
+    color: var(--brand);
+    text-decoration: none;
+  }
+  .site-footer a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 24px 18px 60px 18px; }
+    .masthead-title { font-size: 20pt; }
+    .index-grid { grid-template-columns: 1fr; }
+    .entry-title { font-size: 13.5pt; }
+    .issue-pagination { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .page-link.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <a class="back-link" href="../news.html">← 每日新闻列表</a>
+  <a class="site-title" href="../index.html">思考与记录</a>
+</nav>
+
+<header class="masthead">
+  <div class="masthead-eyebrow">
+    <span>KAMI CHRONICLE</span>
+    <span>/</span>
+    <span>极客前沿纪事</span>
+  </div>
+  <h1 class="masthead-title">极客前沿纪事报 · <time datetime="2026-12-16" style="white-space: nowrap;">2026-12-16</time></h1>
+  <div class="masthead-bar">
+    <div class="masthead-left">
+      <span>2026 年 12 月 16 日</span>
+      <span>·</span>
+      <span class="issue-badge">第 148 期 · 晨报</span>
+    </div>
+    <span>共 6 条前沿动态</span>
+  </div>
+</header>
+
+<section class="editorial-lead">
+  <div class="lead-header">
+    <span class="lead-label">本期导读</span>
+    <span class="lead-sub">近 24 小时</span>
+  </div>
+  <p class="lead-text">
+    本期覆盖北京时间 12 月 15 日 09:00 至 12 月 16 日 09:00。Google 发布面向分类和工具路由的 Gemini Decision 2，Sakana 开源编程智能体的核心引擎和命令行工具。Qwen Code 加入多会话监看，Go 团队的 AI 投稿规则登上 Hacker News 热榜。中国大陆用户可在兼容设备上使用 Apple 智能，Mac 文件管理器 Totum Commander 新增侧边抽屉。
+  </p>
+</section>
+
+<nav class="quick-index">
+  <div class="index-caption">本期导读目录</div>
+  <div class="index-grid">
+    <a class="index-link" href="#item-1">
+      <span class="index-num">01</span>
+      <span>Google 发布 Gemini Decision 2，为智能体做工具路由</span>
+    </a>
+    <a class="index-link" href="#item-2">
+      <span class="index-num">02</span>
+      <span>Sakana 开源编程智能体，同步推出 Fugu Max v2</span>
+    </a>
+    <a class="index-link" href="#item-3">
+      <span class="index-num">03</span>
+      <span>Qwen Code 0.30.1 加入多会话监看和工作树清理</span>
+    </a>
+    <a class="index-link" href="#item-4">
+      <span class="index-num">04</span>
+      <span>Go 团队的 AI 投稿规则登上 Hacker News 热榜</span>
+    </a>
+    <a class="index-link" href="#item-5">
+      <span class="index-num">05</span>
+      <span>中国大陆用户可在兼容设备上启用 Apple 智能</span>
+    </a>
+    <a class="index-link" href="#item-6">
+      <span class="index-num">06</span>
+      <span>Mac 文件管理器 Totum Commander 加入侧边抽屉</span>
+    </a>
+  </div>
+</nav>
+
+<main class="digest-stream">
+
+  <article class="digest-entry" id="item-1">
+    <div class="entry-header">
+      <span class="entry-num">01</span>
+      <div class="tag-group">
+        <span class="tag">大模型</span>
+        <span class="tag">智能体</span>
+      </div>
+    </div>
+    <h2 class="entry-title">
+      <a href="https://docs.cloud.google.com/gemini/platform/models/gemini/decision" target="_blank" rel="noopener">Google 发布 Gemini Decision 2，为智能体做工具路由</a>
+    </h2>
+    <p class="entry-body">
+      Gemini Decision 2 面向分类、评分和工具选择。开发者可以给智能体列出候选工具，让模型返回各选项的概率，再决定是否调用或把任务交给更强的模型。Google Cloud 已通过 Decisions API 提供预览，同一份文本、图像、音频、视频或 PDF 可以一次提交最多 1,000 道结构化问题，费用按输入量计算。
+    </p>
+    <div class="entry-footer">
+      <div class="source-meta">
+        <span class="source-label">信源：</span>
+        <a class="source-link" href="https://docs.cloud.google.com/gemini/platform/models/gemini/decision" target="_blank" rel="noopener">Google Cloud 模型文档 ↗</a>
+        <a class="source-link" href="https://news.ycombinator.com/item?id=50911482" target="_blank" rel="noopener">Hacker News 讨论 ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="digest-entry" id="item-2">
+    <div class="entry-header">
+      <span class="entry-num">02</span>
+      <div class="tag-group">
+        <span class="tag">AI编程</span>
+        <span class="tag">智能体</span>
+        <span class="tag">大模型</span>
+      </div>
+    </div>
+    <h2 class="entry-title">
+      <a href="https://sakana.ai/sakana-code-release/" target="_blank" rel="noopener">Sakana 开源编程智能体，同步推出 Fugu Max v2</a>
+    </h2>
+    <p class="entry-body">
+      Sakana Code 的核心引擎和命令行工具采用 Apache 2.0 协议。桌面版先支持 macOS，命令行工具支持 macOS 和 Linux。默认使用的 Fugu Max v2 会把不同任务分配给不同模型，也可通过 API 单独调用。每百万词元的输入、输出和缓存输入价格分别为 1 美元、4.5 美元和 0.1 美元。
+    </p>
+    <div class="entry-footer">
+      <div class="source-meta">
+        <span class="source-label">信源：</span>
+        <a class="source-link" href="https://sakana.ai/sakana-code-release/" target="_blank" rel="noopener">Sakana AI 发布公告 ↗</a>
+        <a class="source-link" href="https://github.com/SakanaAI/SakanaCode" target="_blank" rel="noopener">Sakana Code 仓库 ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="digest-entry" id="item-3">
+    <div class="entry-header">
+      <span class="entry-num">03</span>
+      <div class="tag-group">
+        <span class="tag">AI编程</span>
+        <span class="tag">智能体</span>
+      </div>
+    </div>
+    <h2 class="entry-title">
+      <a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.30.1" target="_blank" rel="noopener">Qwen Code 0.30.1 加入多会话监看和工作树清理</a>
+    </h2>
+    <p class="entry-body">
+      Qwen Code 的网页终端可以同时监看多场编程会话，查看子会话工作树对应的拉取请求，并批量清理工作树。托管会话里的工具卡可以展开查看已保存的调用参数、输出、差异和错误，重新打开时会先显示缓存。智能体也可以在一轮执行中提出问题，并在后续工具结果中收到用户答复。
+    </p>
+    <div class="entry-footer">
+      <div class="source-meta">
+        <span class="source-label">信源：</span>
+        <a class="source-link" href="https://github.com/QwenLM/qwen-code/releases/tag/v0.30.1" target="_blank" rel="noopener">Qwen Code 0.30.1 发行说明 ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="digest-entry" id="item-4">
+    <div class="entry-header">
+      <span class="entry-num">04</span>
+      <div class="tag-group">
+        <span class="tag">AI编程</span>
+      </div>
+    </div>
+    <h2 class="entry-title">
+      <a href="https://go.dev/blog/llm-era" target="_blank" rel="noopener">Go 团队的 AI 投稿规则登上 Hacker News 热榜</a>
+    </h2>
+    <p class="entry-body">
+      Go 团队 12 月 14 日发文，次日登上 Hacker News 热榜。团队要求投稿者先审查自己提交的代码、文档和问题报告，并能解释每一行改动。按团队统计，过去三个月的变更提交数同比超过两倍，偶发贡献者的提交数增至三倍，合入率则降至约 30%。
+    </p>
+    <div class="entry-footer">
+      <div class="source-meta">
+        <span class="source-label">信源：</span>
+        <a class="source-link" href="https://go.dev/blog/llm-era" target="_blank" rel="noopener">Go 官方博客 ↗</a>
+        <a class="source-link" href="https://news.ycombinator.com/item?id=50905666" target="_blank" rel="noopener">Hacker News 讨论 ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="digest-entry" id="item-5">
+    <div class="entry-header">
+      <span class="entry-num">05</span>
+      <div class="tag-group">
+        <span class="tag">Apple</span>
+        <span class="tag">大模型</span>
+      </div>
+    </div>
+    <h2 class="entry-title">
+      <a href="https://support.apple.com/zh-cn/127035" target="_blank" rel="noopener">中国大陆用户可在兼容设备上启用 Apple 智能</a>
+    </h2>
+    <p class="entry-body">
+      少数派跟进了 27.3 系统的 Apple 智能更新。按 Apple 支持文档，兼容的 iPhone、iPad 和 Mac 更新后可使用写作工具、通知摘要等功能，设备语言和 Siri 语言需设为英语或简体中文，并预留 7 GB 储存空间。中国大陆用户还可选择在 Siri、写作工具和视觉智能中接入千问。
+    </p>
+    <div class="entry-footer">
+      <div class="source-meta">
+        <span class="source-label">信源：</span>
+        <a class="source-link" href="https://support.apple.com/zh-cn/127035" target="_blank" rel="noopener">Apple 中国支持文档 ↗</a>
+        <a class="source-link" href="https://developer.apple.com/cn/news/releases/release-20261214g/" target="_blank" rel="noopener">Apple 开发者发行记录 ↗</a>
+        <a class="source-link" href="https://sspai.com/post/118404" target="_blank" rel="noopener">少数派实测 ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="digest-entry" id="item-6">
+    <div class="entry-header">
+      <span class="entry-num">06</span>
+      <div class="tag-group">
+        <span class="tag">Apple</span>
+        <span class="tag">独立开发</span>
+      </div>
+    </div>
+    <h2 class="entry-title">
+      <a href="https://github.com/Toys-D/TotumCommander/releases/tag/v1.26" target="_blank" rel="noopener">Mac 文件管理器 Totum Commander 加入侧边抽屉</a>
+    </h2>
+    <p class="entry-body">
+      Totum Commander 1.26 新增可从屏幕边缘滑出的单栏文件抽屉。用快捷键或触控板手势唤出后，可以直接把文件拖入浏览器、邮件或聊天窗口，省去切换应用的动作。新版还支持在文件列表中用双指缩放，以及以矩形框选文件。
+    </p>
+    <div class="entry-footer">
+      <div class="source-meta">
+        <span class="source-label">信源：</span>
+        <a class="source-link" href="https://github.com/Toys-D/TotumCommander/releases/tag/v1.26" target="_blank" rel="noopener">Totum Commander 1.26 发行说明 ↗</a>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<nav class="issue-pagination">
+  <a class="page-link prev" href="2026-12-15.html">
+    <span class="link-caption">上一期</span>
+    <span class="link-text">← 2026-12-15 · 第 147 期</span>
+  </a>
+  <a class="page-link archive" href="../news.html">
+    <span class="link-caption">往期目录</span>
+    <span class="link-text">每日新闻列表</span>
+  </a>
+  <div class="page-link next disabled">
+    <span class="link-caption">下一期</span>
+    <span class="link-text">最新期 · 待发布 →</span>
+  </div>
+</nav>
+
+<footer class="site-footer">
+  <span>思考与记录 · 每日新闻</span>
+  <a href="../index.html">返回首页</a>
+</footer>
+
+</body>
+</html>
