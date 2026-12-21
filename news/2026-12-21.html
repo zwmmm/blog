@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>极客前沿纪事报 · 2026-12-21 · 第 153 期</title>
+<meta name="author" content="Kami">
+<meta name="description" content="Hermes Agent 更新至 1.0.8，TypeScript 7.1 的内容映射器引发社区讨论。Chotu-TTS 展示体积不足 1 MB 的英语语音模型，llx 精简本地编程智能体的工具集。box-adb 让智能体操作 Android 真机，BeanMic 把录音豆接入 Mac 的语音输入。">
+<meta name="keywords" content="每日新闻, Apple, 大模型, 智能体, AI编程, 独立开发, Kami">
+<meta name="generator" content="Kami">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<style>
+  @font-face {
+    font-family: "TsangerJinKai02";
+    src: url("https://cdn.jsdelivr.net/gh/tw93/Kami@main/assets/fonts/TsangerJinKai02-W04.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "TsangerJinKai02";
+    src: url("https://cdn.jsdelivr.net/gh/tw93/Kami@main/assets/fonts/TsangerJinKai02-W05.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --serif: "TsangerJinKai02", "Source Han Serif SC", "Source Han Serif CN", "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+    --sans: var(--serif);
+    --mono: "JetBrains Mono", "SF Mono", Consolas, "TsangerJinKai02", monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html, body {
+    background-color: var(--parchment);
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 11pt;
+    line-height: 1.55;
+    letter-spacing: 0.3pt;
+  }
+
+  body {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 36px 32px 80px 32px;
+  }
+
+  /* Top Navigation */
+  .top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 0.5px solid var(--border);
+    font-size: 9.5pt;
+  }
+  .back-link {
+    color: var(--stone);
+    text-decoration: none;
+  }
+  .back-link:hover {
+    color: var(--brand);
+    text-decoration: underline;
+  }
+  .site-title {
+    color: var(--dark-warm);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  /* Masthead */
+  .masthead {
+    margin-bottom: 24px;
+  }
+  .masthead-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 9pt;
+    color: var(--brand);
+    letter-spacing: 1.5pt;
+    font-weight: 500;
+    margin-bottom: 8px;
+    font-family: var(--mono);
+  }
+  .masthead-title {
+    font-size: 25pt;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--near-black);
+    margin-bottom: 12px;
+    letter-spacing: 0.5pt;
+  }
+  .masthead-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 9.5pt;
+    color: var(--stone);
+    padding: 8px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 0.5px solid var(--border-soft);
+  }
+  .masthead-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .issue-badge {
+    background: var(--tag-bg);
+    color: var(--brand);
+    padding: 1px 7px;
+    border-radius: 3px;
+    font-size: 8.5pt;
+    font-weight: 500;
+  }
+
+  /* Editorial Lead */
+  .editorial-lead {
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--brand);
+    border-radius: 4px;
+    padding: 18px 22px;
+    margin: 28px 0 32px 0;
+  }
+  .lead-header {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .lead-label {
+    font-size: 10pt;
+    font-weight: 500;
+    color: var(--brand);
+    letter-spacing: 0.8pt;
+  }
+  .lead-sub {
+    font-size: 8pt;
+    color: var(--stone);
+    font-family: var(--mono);
+    letter-spacing: 1pt;
+  }
+  .lead-text {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    line-height: 1.55;
+    margin: 0;
+    text-align: justify;
+  }
+
+  /* Quick Table of Contents */
+  .quick-index {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 24px;
+    margin-bottom: 36px;
+  }
+  .index-caption {
+    font-size: 9pt;
+    font-weight: 500;
+    color: var(--olive);
+    letter-spacing: 1pt;
+    margin-bottom: 12px;
+  }
+  .index-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 10px 20px;
+  }
+  .index-link {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    color: var(--dark-warm);
+    text-decoration: none;
+    font-size: 9.5pt;
+    line-height: 1.45;
+  }
+  .index-link:hover {
+    color: var(--brand);
+  }
+  .index-num {
+    font-family: var(--mono);
+    font-size: 8.5pt;
+    color: var(--brand);
+    font-weight: 500;
+  }
+
+  /* Editorial Digest Stream */
+  .digest-stream {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .digest-entry {
+    padding-bottom: 36px;
+    margin-bottom: 38px;
+    border-bottom: 0.5px solid var(--border-soft);
+  }
+  .digest-entry:last-child {
+    border-bottom: none;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+  }
+
+  .entry-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .entry-num {
+    font-family: var(--mono);
+    font-size: 13pt;
+    font-weight: 500;
+    color: var(--brand);
+    line-height: 1;
+  }
+  .tag-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    background: var(--tag-bg);
+    color: var(--brand);
+    font-size: 8pt;
+    font-weight: 500;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-family: var(--mono);
+  }
+
+  .entry-title {
+    font-size: 15pt;
+    font-weight: 500;
+    color: var(--near-black);
+    line-height: 1.35;
+    margin-bottom: 12px;
+  }
+  .entry-title a {
+    color: var(--near-black);
+    text-decoration: none;
+  }
+  .entry-title a:hover {
+    color: var(--brand);
+    text-decoration: underline;
+  }
+
+  .entry-body {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.55;
+    margin-bottom: 16px;
+    text-align: justify;
+  }
+
+  .entry-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 8.5pt;
+    color: var(--stone);
+    padding-top: 10px;
+    border-top: 0.5px dashed var(--border-soft);
+  }
+  .source-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .source-label {
+    color: var(--olive);
+    font-weight: 500;
+  }
+  .source-link {
+    color: var(--brand);
+    text-decoration: none;
+    font-family: var(--mono);
+  }
+  .source-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Issue Navigation Footer */
+  .issue-pagination {
+    margin-top: 48px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 0.5px solid var(--border-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 9.5pt;
+  }
+  .page-link {
+    color: var(--brand);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .page-link:hover {
+    text-decoration: underline;
+  }
+  .page-link.archive {
+    text-align: center;
+    color: var(--dark-warm);
+  }
+  .page-link.archive:hover {
+    color: var(--brand);
+  }
+  .page-link.next {
+    text-align: right;
+  }
+  .page-link.disabled {
+    color: var(--stone);
+    cursor: default;
+    text-decoration: none;
+  }
+  .link-caption {
+    font-size: 8pt;
+    color: var(--stone);
+    font-family: var(--mono);
+    text-transform: uppercase;
+  }
+  .link-text {
+    font-size: 9.5pt;
+    font-weight: 500;
+  }
+
+  /* Site Footer */
+  .site-footer {
+    margin-top: 36px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9pt;
+    color: var(--stone);
+  }
+  .site-footer a {
+    color: var(--brand);
+    text-decoration: none;
+  }
+  .site-footer a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 24px 18px 60px 18px; }
+    .masthead-title { font-size: 20pt; }
+    .index-grid { grid-template-columns: 1fr; }
+    .entry-title { font-size: 13.5pt; }
+    .issue-pagination { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .page-link.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <a class="back-link" href="../news.html">← 每日新闻列表</a>
+  <a class="site-title" href="../index.html">思考与记录</a>
+</nav>
+
+<header class="masthead">
+  <div class="masthead-eyebrow">
+    <span>KAMI CHRONICLE</span>
+    <span>/</span>
+    <span>极客前沿纪事</span>
+  </div>
+  <h1 class="masthead-title">极客前沿纪事报 · <time datetime="2026-12-21" style="white-space: nowrap;">2026-12-21</time></h1>
+  <div class="masthead-bar">
+    <div class="masthead-left">
+      <span>2026 年 12 月 21 日</span>
+      <span>·</span>
+      <span class="issue-badge">第 153 期 · 晨报</span>
+    </div>
+    <span>共 6 条前沿动态</span>
+  </div>
+</header>
+
+<section class="editorial-lead">
+  <div class="lead-header">
+    <span class="lead-label">本期导读</span>
+    <span class="lead-sub">近 24 小时</span>
+  </div>
+  <p class="lead-text">
+    本期覆盖北京时间 12 月 20 日 09:00 至 12 月 21 日 09:00 的新动态与社区讨论。Hermes Agent 更新至 1.0.8，TypeScript 7.1 的内容映射器引发社区讨论。Chotu-TTS 展示体积不足 1 MB 的英语语音模型，llx 精简本地编程智能体的工具集。box-adb 让智能体操作 Android 真机，BeanMic 把录音豆接入 Mac 的语音输入。
+  </p>
+</section>
+
+<nav class="quick-index">
+  <div class="index-caption">本期导读目录</div>
+  <div class="index-grid">
+    <a class="index-link" href="#item-1">
+      <span class="index-num">01</span>
+      <span>Hermes Agent 1.0.8 支持跨智能体共享项目</span>
+    </a>
+    <a class="index-link" href="#item-2">
+      <span class="index-num">02</span>
+      <span>TypeScript 7.1 内容映射器让非 TS 文件参与类型检查</span>
+    </a>
+    <a class="index-link" href="#item-3">
+      <span class="index-num">03</span>
+      <span>Chotu-TTS 用不足 1 MB 的模型实时合成英语</span>
+    </a>
+    <a class="index-link" href="#item-4">
+      <span class="index-num">04</span>
+      <span>llx 为本地模型提供轻量终端编程智能体</span>
+    </a>
+    <a class="index-link" href="#item-5">
+      <span class="index-num">05</span>
+      <span>box-adb 把 Android 真机操作接入 MCP</span>
+    </a>
+    <a class="index-link" href="#item-6">
+      <span class="index-num">06</span>
+      <span>BeanMic 把录音豆变成 Mac 外接麦克风</span>
+    </a>
+  </div>
+</nav>
+
+<main class="digest-stream">
+
+  <article class="digest-entry" id="item-1">
+    <div class="entry-header">
+      <span class="entry-num">01</span>
+      <div class="tag-group">
+        <span class="tag">智能体</span>
+        <span class="tag">Apple</span>
+      </div>
+    </div>
+    <h2 class="entry-title">
+      <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.8" target="_blank" rel="noopener">Hermes Agent 1.0.8 支持跨智能体共享项目</a>
+    </h2>
+    <p class="entry-body">
+      北京时间 12 月 20 日下午，Hermes Agent 的 v1.0.8 稳定版发布到 GitHub。此次更新汇集 416 个已合并的拉取请求，支持在不同智能体间共享项目、将智能体复制到已有其他智能体的云端机器，以及让计划任务错峰启动。命令行还改进了流式输出、会话搜索及压缩后会话的恢复速度。官方提供 Apple 芯片 Mac、Windows 和 Linux 安装包，发布说明同时记录了部分 Linux 桌面端到端测试未通过。
+    </p>
+    <div class="entry-footer">
+      <div class="source-meta">
+        <span class="source-label">信源：</span>
+        <a class="source-link" href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.8" target="_blank" rel="noopener">官方版本说明 ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="digest-entry" id="item-2">
+    <div class="entry-header">
+      <span class="entry-num">02</span>
+      <div class="tag-group">
+        <span class="tag">AI编程</span>
+      </div>
+    </div>
+    <h2 class="entry-title">
+      <a href="https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/" target="_blank" rel="noopener">TypeScript 7.1 内容映射器让非 TS 文件参与类型检查</a>
+    </h2>
+    <p class="entry-body">
+      12 月 20 日，Zod 作者 Colin McDonnell 撰文介绍 TypeScript 7.1 的 Content Mappers，采集时在 Hacker News 获约 540 分。这个编译器插件接口允许把 Vue、SQL、TOML 等文件映射为虚拟的 TypeScript 内容，并把诊断位置映射回原文件。借助相应插件，编辑器和命令行可以使用同一套类型信息，减少额外生成声明文件的工作。插件需要在项目配置中注册，命令行执行外部插件代码需要显式授权。
+    </p>
+    <div class="entry-footer">
+      <div class="source-meta">
+        <span class="source-label">信源：</span>
+        <a class="source-link" href="https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/" target="_blank" rel="noopener">微软官方版本说明 ↗</a>
+        <a class="source-link" href="https://colinhacks.com/essays/typescript-content-mappers" target="_blank" rel="noopener">Colin McDonnell 技术文章 ↗</a>
+        <a class="source-link" href="https://news.ycombinator.com/item?id=50974454" target="_blank" rel="noopener">Hacker News 讨论 ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="digest-entry" id="item-3">
+    <div class="entry-header">
+      <span class="entry-num">03</span>
+      <div class="tag-group">
+        <span class="tag">大模型</span>
+        <span class="tag">智能体</span>
+      </div>
+    </div>
+    <h2 class="entry-title">
+      <a href="https://github.com/zhu-j-faceonlive/Chotu-TTS" target="_blank" rel="noopener">Chotu-TTS 用不足 1 MB 的模型实时合成英语</a>
+    </h2>
+    <p class="entry-body">
+      12 月 20 日创建的 Chotu-TTS 仓库提供了英语语音合成模型 v0.3 的集成示例。量化模型将声码器一并打包为约 0.99 MB 的 ONNX 文件，支持逐词接收文本并分段输出语音。项目称单核 CPU 可达到约 100 倍实时速度，并提供浏览器 WebAssembly 演示、Python 接口和 8 种可混合音色。模型采用 Apache 2.0 许可，首次 Python 运行还需获取约 13 MB 的英语发音模型。
+    </p>
+    <div class="entry-footer">
+      <div class="source-meta">
+        <span class="source-label">信源：</span>
+        <a class="source-link" href="https://github.com/zhu-j-faceonlive/Chotu-TTS" target="_blank" rel="noopener">项目仓库 ↗</a>
+        <a class="source-link" href="https://huggingface.co/Zhu-FaceOnLive/Chotu-TTS-v0.3" target="_blank" rel="noopener">Hugging Face 模型卡 ↗</a>
+        <a class="source-link" href="https://huggingface.co/spaces/Zhu-FaceOnLive/Chotu-TTS" target="_blank" rel="noopener">在线演示 ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="digest-entry" id="item-4">
+    <div class="entry-header">
+      <span class="entry-num">04</span>
+      <div class="tag-group">
+        <span class="tag">AI编程</span>
+        <span class="tag">智能体</span>
+      </div>
+    </div>
+    <h2 class="entry-title">
+      <a href="https://github.com/localixai/localix-cli" target="_blank" rel="noopener">llx 为本地模型提供轻量终端编程智能体</a>
+    </h2>
+    <p class="entry-body">
+      12 月 20 日，llx 作者在 LocalLLaMA 社区分享其 Rust 编写的命令行智能体。项目只内置五类工具，支持 Ollama、LM Studio 和 llama-server 等本地模型服务，并提供系统沙箱和 CI 集成。作者在 Apple M5 的自测中记录了约 17 毫秒冷启动、24 MB 空闲内存和 3.6 MB 二进制体积，测试不包含模型调用时间。目前项目面向 macOS 和 Linux，采用 MIT 许可。
+    </p>
+    <div class="entry-footer">
+      <div class="source-meta">
+        <span class="source-label">信源：</span>
+        <a class="source-link" href="https://github.com/localixai/localix-cli" target="_blank" rel="noopener">Localix CLI 项目仓库 ↗</a>
+        <a class="source-link" href="https://www.reddit.com/r/LocalLLaMA/comments/1yprbpg/i_built_probably_the_fastest_most_efficient/" target="_blank" rel="noopener">LocalLLaMA 社区分享 ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="digest-entry" id="item-5">
+    <div class="entry-header">
+      <span class="entry-num">05</span>
+      <div class="tag-group">
+        <span class="tag">智能体</span>
+        <span class="tag">AI编程</span>
+      </div>
+    </div>
+    <h2 class="entry-title">
+      <a href="https://github.com/bizbox-asia/box-adb" target="_blank" rel="noopener">box-adb 把 Android 真机操作接入 MCP</a>
+    </h2>
+    <p class="entry-body">
+      12 月 20 日创建的 box-adb 使用 Rust 实现 ADB 客户端，通过电脑现有的 ADB 服务连接 Android 手机。项目介绍列出结构化界面树、节点点击、直接文本输入、截图、文件传输及应用管理等功能，并提供 30 个 MCP 工具供智能体调用。它通过保持连接减少频繁启动进程的开销，适合需要持续操作手机的自动化任务。仓库目前明确表示源码尚未开放。
+    </p>
+    <div class="entry-footer">
+      <div class="source-meta">
+        <span class="source-label">信源：</span>
+        <a class="source-link" href="https://github.com/bizbox-asia/box-adb" target="_blank" rel="noopener">box-adb 项目仓库 ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="digest-entry" id="item-6">
+    <div class="entry-header">
+      <span class="entry-num">06</span>
+      <div class="tag-group">
+        <span class="tag">Apple</span>
+        <span class="tag">独立开发</span>
+      </div>
+    </div>
+    <h2 class="entry-title">
+      <a href="https://github.com/forrestchang/beanmic" target="_blank" rel="noopener">BeanMic 把录音豆变成 Mac 外接麦克风</a>
+    </h2>
+    <p class="entry-body">
+      12 月 20 日创建的 BeanMic 是一个 Swift 编写的 macOS 菜单栏工具，可将安克 soundcore Work D3200（包括飞书录音豆）的蓝牙音频实时输送到 BlackHole 2ch 虚拟音频设备。这样，即使 MacBook 合盖连接外部显示器，也能让系统听写或第三方语音输入工具使用录音豆。项目支持 48 kHz 音频和可选的按键快捷操作，需要 macOS 14 或更新版本及 BlackHole 驱动，不同录音豆固件的连接要求有所差异。
+    </p>
+    <div class="entry-footer">
+      <div class="source-meta">
+        <span class="source-label">信源：</span>
+        <a class="source-link" href="https://github.com/forrestchang/beanmic" target="_blank" rel="noopener">BeanMic 项目仓库 ↗</a>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<nav class="issue-pagination">
+  <a class="page-link prev" href="2026-12-20.html">
+    <span class="link-caption">上一期</span>
+    <span class="link-text">← 2026-12-20 · 第 152 期</span>
+  </a>
+  <a class="page-link archive" href="../news.html">
+    <span class="link-caption">往期目录</span>
+    <span class="link-text">每日新闻列表</span>
+  </a>
+  <div class="page-link next disabled">
+    <span class="link-caption">下一期</span>
+    <span class="link-text">最新期 · 待发布 →</span>
+  </div>
+</nav>
+
+<footer class="site-footer">
+  <span>思考与记录 · 每日新闻</span>
+  <a href="../index.html">返回首页</a>
+</footer>
+
+</body>
+</html>
