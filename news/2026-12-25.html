@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>极客前沿纪事报 · 2026-12-25 · 第 157 期</title>
+<meta name="author" content="Kami">
+<meta name="description" content="腾讯混元开放 Hy4.1 Flash 权重，提供 INT4 量化版。OpenAI Agents SDK 支持运行中追加或修正指令，Claude Code 改进 Windows 下的命令判断。Mac 上的 Dardo 简化语音点按，SnipWeave 改进长截图文字识别，Alma 则把终端智能体会话带到桌面和手机。">
+<meta name="keywords" content="每日新闻, Apple, 大模型, 智能体, AI编程, 独立开发, Kami">
+<meta name="generator" content="Kami">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<style>
+  @font-face {
+    font-family: "TsangerJinKai02";
+    src: url("https://cdn.jsdelivr.net/gh/tw93/Kami@main/assets/fonts/TsangerJinKai02-W04.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "TsangerJinKai02";
+    src: url("https://cdn.jsdelivr.net/gh/tw93/Kami@main/assets/fonts/TsangerJinKai02-W05.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --serif: "TsangerJinKai02", "Source Han Serif SC", "Source Han Serif CN", "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+    --sans: var(--serif);
+    --mono: "JetBrains Mono", "SF Mono", Consolas, "TsangerJinKai02", monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html, body {
+    background-color: var(--parchment);
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 11pt;
+    line-height: 1.55;
+    letter-spacing: 0.3pt;
+  }
+
+  body {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 36px 32px 80px 32px;
+  }
+
+  /* Top Navigation */
+  .top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 0.5px solid var(--border);
+    font-size: 9.5pt;
+  }
+  .back-link {
+    color: var(--stone);
+    text-decoration: none;
+  }
+  .back-link:hover {
+    color: var(--brand);
+    text-decoration: underline;
+  }
+  .site-title {
+    color: var(--dark-warm);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  /* Masthead */
+  .masthead {
+    margin-bottom: 24px;
+  }
+  .masthead-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 9pt;
+    color: var(--brand);
+    letter-spacing: 1.5pt;
+    font-weight: 500;
+    margin-bottom: 8px;
+    font-family: var(--mono);
+  }
+  .masthead-title {
+    font-size: 25pt;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--near-black);
+    margin-bottom: 12px;
+    letter-spacing: 0.5pt;
+  }
+  .masthead-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 9.5pt;
+    color: var(--stone);
+    padding: 8px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 0.5px solid var(--border-soft);
+  }
+  .masthead-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .issue-badge {
+    background: var(--tag-bg);
+    color: var(--brand);
+    padding: 1px 7px;
+    border-radius: 3px;
+    font-size: 8.5pt;
+    font-weight: 500;
+  }
+
+  /* Editorial Lead */
+  .editorial-lead {
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--brand);
+    border-radius: 4px;
+    padding: 18px 22px;
+    margin: 28px 0 32px 0;
+  }
+  .lead-header {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .lead-label {
+    font-size: 10pt;
+    font-weight: 500;
+    color: var(--brand);
+    letter-spacing: 0.8pt;
+  }
+  .lead-sub {
+    font-size: 8pt;
+    color: var(--stone);
+    font-family: var(--mono);
+    letter-spacing: 1pt;
+  }
+  .lead-text {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    line-height: 1.55;
+    margin: 0;
+    text-align: justify;
+  }
+
+  /* Quick Table of Contents */
+  .quick-index {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 24px;
+    margin-bottom: 36px;
+  }
+  .index-caption {
+    font-size: 9pt;
+    font-weight: 500;
+    color: var(--olive);
+    letter-spacing: 1pt;
+    margin-bottom: 12px;
+  }
+  .index-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 10px 20px;
+  }
+  .index-link {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    color: var(--dark-warm);
+    text-decoration: none;
+    font-size: 9.5pt;
+    line-height: 1.45;
+  }
+  .index-link:hover {
+    color: var(--brand);
+  }
+  .index-num {
+    font-family: var(--mono);
+    font-size: 8.5pt;
+    color: var(--brand);
+    font-weight: 500;
+  }
+
+  /* Editorial Digest Stream */
+  .digest-stream {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .digest-entry {
+    padding-bottom: 36px;
+    margin-bottom: 38px;
+    border-bottom: 0.5px solid var(--border-soft);
+  }
+  .digest-entry:last-child {
+    border-bottom: none;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+  }
+
+  .entry-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .entry-num {
+    font-family: var(--mono);
+    font-size: 13pt;
+    font-weight: 500;
+    color: var(--brand);
+    line-height: 1;
+  }
+  .tag-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    background: var(--tag-bg);
+    color: var(--brand);
+    font-size: 8pt;
+    font-weight: 500;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-family: var(--mono);
+  }
+
+  .entry-title {
+    font-size: 15pt;
+    font-weight: 500;
+    color: var(--near-black);
+    line-height: 1.35;
+    margin-bottom: 12px;
+  }
+  .entry-title a {
+    color: var(--near-black);
+    text-decoration: none;
+  }
+  .entry-title a:hover {
+    color: var(--brand);
+    text-decoration: underline;
+  }
+
+  .entry-body {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.55;
+    margin-bottom: 16px;
+    text-align: justify;
+  }
+
+  .entry-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 8.5pt;
+    color: var(--stone);
+    padding-top: 10px;
+    border-top: 0.5px dashed var(--border-soft);
+  }
+  .source-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .source-label {
+    color: var(--olive);
+    font-weight: 500;
+  }
+  .source-link {
+    color: var(--brand);
+    text-decoration: none;
+    font-family: var(--mono);
+  }
+  .source-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Issue Navigation Footer */
+  .issue-pagination {
+    margin-top: 48px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 0.5px solid var(--border-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 9.5pt;
+  }
+  .page-link {
+    color: var(--brand);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .page-link:hover {
+    text-decoration: underline;
+  }
+  .page-link.archive {
+    text-align: center;
+    color: var(--dark-warm);
+  }
+  .page-link.archive:hover {
+    color: var(--brand);
+  }
+  .page-link.next {
+    text-align: right;
+  }
+  .page-link.disabled {
+    color: var(--stone);
+    cursor: default;
+    text-decoration: none;
+  }
+  .link-caption {
+    font-size: 8pt;
+    color: var(--stone);
+    font-family: var(--mono);
+    text-transform: uppercase;
+  }
+  .link-text {
+    font-size: 9.5pt;
+    font-weight: 500;
+  }
+
+  /* Site Footer */
+  .site-footer {
+    margin-top: 36px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9pt;
+    color: var(--stone);
+  }
+  .site-footer a {
+    color: var(--brand);
+    text-decoration: none;
+  }
+  .site-footer a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 24px 18px 60px 18px; }
+    .masthead-title { font-size: 20pt; }
+    .index-grid { grid-template-columns: 1fr; }
+    .entry-title { font-size: 13.5pt; }
+    .issue-pagination { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .page-link.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <a class="back-link" href="../news.html">← 每日新闻列表</a>
+  <a class="site-title" href="../index.html">思考与记录</a>
+</nav>
+
+<header class="masthead">
+  <div class="masthead-eyebrow">
+    <span>KAMI CHRONICLE</span>
+    <span>/</span>
+    <span>极客前沿纪事</span>
+  </div>
+  <h1 class="masthead-title">极客前沿纪事报 · <time datetime="2026-12-25" style="white-space: nowrap;">2026-12-25</time></h1>
+  <div class="masthead-bar">
+    <div class="masthead-left">
+      <span>2026 年 12 月 25 日</span>
+      <span>·</span>
+      <span class="issue-badge">第 157 期 · 晨报</span>
+    </div>
+    <span>共 6 条前沿动态</span>
+  </div>
+</header>
+
+<section class="editorial-lead">
+  <div class="lead-header">
+    <span class="lead-label">本期导读</span>
+    <span class="lead-sub">近 24 小时</span>
+  </div>
+  <p class="lead-text">
+    本期覆盖北京时间 12 月 24 日 09:00 至 12 月 25 日 09:00。腾讯混元开放 Hy4.1 Flash 权重，提供 INT4 量化版。OpenAI Agents SDK 支持运行中追加或修正指令，Claude Code 改进 Windows 下的命令判断。Mac 上的 Dardo 简化语音点按，SnipWeave 改进长截图文字识别，Alma 则把终端智能体会话带到桌面和手机。
+  </p>
+</section>
+
+<nav class="quick-index">
+  <div class="index-caption">本期导读目录</div>
+  <div class="index-grid">
+    <a class="index-link" href="#item-1">
+      <span class="index-num">01</span>
+      <span>腾讯混元开放 Hy4.1 Flash 权重</span>
+    </a>
+    <a class="index-link" href="#item-2">
+      <span class="index-num">02</span>
+      <span>OpenAI Agents SDK 支持运行中追加指令</span>
+    </a>
+    <a class="index-link" href="#item-3">
+      <span class="index-num">03</span>
+      <span>Claude Code 改进 Windows 自动模式的命令判断</span>
+    </a>
+    <a class="index-link" href="#item-4">
+      <span class="index-num">04</span>
+      <span>Dardo 在 Mac 上用语音直接点按同名控件</span>
+    </a>
+    <a class="index-link" href="#item-5">
+      <span class="index-num">05</span>
+      <span>SnipWeave 为 Mac 长截图增加漏行检查</span>
+    </a>
+    <a class="index-link" href="#item-6">
+      <span class="index-num">06</span>
+      <span>Alma 把终端智能体会话带到桌面和手机</span>
+    </a>
+  </div>
+</nav>
+
+<main class="digest-stream">
+
+  <article class="digest-entry" id="item-1">
+    <div class="entry-header">
+      <span class="entry-num">01</span>
+      <div class="tag-group">
+        <span class="tag">大模型</span>
+        <span class="tag">AI编程</span>
+      </div>
+    </div>
+    <h2 class="entry-title">
+      <a href="https://github.com/Tencent-Hunyuan/Hy4.1-flash" target="_blank" rel="noopener">腾讯混元开放 Hy4.1 Flash 权重</a>
+    </h2>
+    <p class="entry-body">
+      腾讯于 12 月 24 日公开 Hy4.1 Flash 和 INT4 量化版。模型接受文字和图片输入，输出文字，上下文最长约 100 万词元。官方模型卡列出约 2200 亿总参数，每个词元激活约 120 亿参数。自部署时，权重存储和显存预算仍要按完整模型及量化方式估算。模型卡提供 vLLM 和 SGLang 的部署说明，权重适用腾讯 Hy 许可证。
+    </p>
+    <div class="entry-footer">
+      <div class="source-meta">
+        <span class="source-label">信源：</span>
+        <a class="source-link" href="https://github.com/Tencent-Hunyuan/Hy4.1-flash" target="_blank" rel="noopener">腾讯混元官方仓库 ↗</a>
+        <a class="source-link" href="https://huggingface.co/tencent/Hy4.1-flash" target="_blank" rel="noopener">Hugging Face 模型卡与权重 ↗</a>
+        <a class="source-link" href="https://linux.do/t/topic/3423257" target="_blank" rel="noopener">Linux.do 社区试用 ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="digest-entry" id="item-2">
+    <div class="entry-header">
+      <span class="entry-num">02</span>
+      <div class="tag-group">
+        <span class="tag">智能体</span>
+        <span class="tag">AI编程</span>
+      </div>
+    </div>
+    <h2 class="entry-title">
+      <a href="https://github.com/openai/openai-agents-python/releases/tag/v0.30.0" target="_blank" rel="noopener">OpenAI Agents SDK 支持运行中追加指令</a>
+    </h2>
+    <p class="entry-body">
+      12 月 24 日发布的 Python SDK 0.30.0 增加了可选的输入队列。应用可以在智能体运行中追加要求，也可以发出修正指令。只有当当前请求能安全重试时，运行器才会中断它，否则会把修正排入队列。支持该功能的 Responses 顶层智能体还可试用推理时限，运行到期后从检查点恢复，恢复后沿用原有轮次上限。
+    </p>
+    <div class="entry-footer">
+      <div class="source-meta">
+        <span class="source-label">信源：</span>
+        <a class="source-link" href="https://github.com/openai/openai-agents-python/releases/tag/v0.30.0" target="_blank" rel="noopener">OpenAI 官方版本说明 ↗</a>
+        <a class="source-link" href="https://pypi.org/project/openai-agents/0.30.0/" target="_blank" rel="noopener">PyPI 版本记录 ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="digest-entry" id="item-3">
+    <div class="entry-header">
+      <span class="entry-num">03</span>
+      <div class="tag-group">
+        <span class="tag">AI编程</span>
+        <span class="tag">智能体</span>
+      </div>
+    </div>
+    <h2 class="entry-title">
+      <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358" target="_blank" rel="noopener">Claude Code 改进 Windows 自动模式的命令判断</a>
+    </h2>
+    <p class="entry-body">
+      Claude Code 2.1.358 于 12 月 24 日发布。此次更新针对 Windows 上的 Git Bash。遇到先切换目录、再对其中的文件执行删除，且删除命令本身没有写明完整目标路径的情况，自动模式会结合前面的目录切换判断目标。官方版本说明只列出这一项改动。
+    </p>
+    <div class="entry-footer">
+      <div class="source-meta">
+        <span class="source-label">信源：</span>
+        <a class="source-link" href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358" target="_blank" rel="noopener">Anthropic 官方版本说明 ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="digest-entry" id="item-4">
+    <div class="entry-header">
+      <span class="entry-num">04</span>
+      <div class="tag-group">
+        <span class="tag">Apple</span>
+        <span class="tag">智能体</span>
+        <span class="tag">独立开发</span>
+      </div>
+    </div>
+    <h2 class="entry-title">
+      <a href="https://github.com/manurueda/dardo/releases/tag/v0.4.79" target="_blank" rel="noopener">Dardo 在 Mac 上用语音直接点按同名控件</a>
+    </h2>
+    <p class="entry-body">
+      北京时间 12 月 25 日 08:37，开源语音工具 Dardo 发布 v0.4.79。当语音指定的按钮或标签能唯一匹配可见控件时，工具可直接点按，省去一次模型调用。遇到重名或找不到控件时，仍交由模型寻找。新版也修正后台窗口第一次点击只切换焦点的问题，会先将窗口移到前台，再点按目标。
+    </p>
+    <div class="entry-footer">
+      <div class="source-meta">
+        <span class="source-label">信源：</span>
+        <a class="source-link" href="https://github.com/manurueda/dardo/releases/tag/v0.4.79" target="_blank" rel="noopener">Dardo 官方版本说明 ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="digest-entry" id="item-5">
+    <div class="entry-header">
+      <span class="entry-num">05</span>
+      <div class="tag-group">
+        <span class="tag">Apple</span>
+        <span class="tag">独立开发</span>
+      </div>
+    </div>
+    <h2 class="entry-title">
+      <a href="https://github.com/h8848studio/SnipWeave/releases/tag/v0.9.4" target="_blank" rel="noopener">SnipWeave 为 Mac 长截图增加漏行检查</a>
+    </h2>
+    <p class="entry-body">
+      SnipWeave 在 12 月 24 日发布 v0.9.4。框选截图后可以先复制文字识别的初步结果，也可以等后台检查漏行，再比对两次结果。识别在本机进行，长截图会显示进度。当前预览版需要 Apple 芯片、macOS 14 或更新版本以及屏幕录制权限，安装包尚未经 Apple 公证。
+    </p>
+    <div class="entry-footer">
+      <div class="source-meta">
+        <span class="source-label">信源：</span>
+        <a class="source-link" href="https://github.com/h8848studio/SnipWeave/releases/tag/v0.9.4" target="_blank" rel="noopener">SnipWeave 官方版本说明 ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="digest-entry" id="item-6">
+    <div class="entry-header">
+      <span class="entry-num">06</span>
+      <div class="tag-group">
+        <span class="tag">智能体</span>
+        <span class="tag">AI编程</span>
+        <span class="tag">独立开发</span>
+      </div>
+    </div>
+    <h2 class="entry-title">
+      <a href="https://github.com/yetone/alma" target="_blank" rel="noopener">Alma 把终端智能体会话带到桌面和手机</a>
+    </h2>
+    <p class="entry-body">
+      Alma 于 12 月 24 日建立公开代码仓库。它为终端工具 herdr 提供图形界面，把 Claude Code、Codex 和 pi 的会话显示成聊天，并标出哪些会话在等人回复。仓库包含桌面端、iOS 和 Android 客户端代码，也提供连接桌面和手机的中继服务。项目采用 MIT 许可证。
+    </p>
+    <div class="entry-footer">
+      <div class="source-meta">
+        <span class="source-label">信源：</span>
+        <a class="source-link" href="https://github.com/yetone/alma" target="_blank" rel="noopener">Alma 官方仓库 ↗</a>
+        <a class="source-link" href="https://alma.now" target="_blank" rel="noopener">Alma 官方下载与文档 ↗</a>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<nav class="issue-pagination">
+  <a class="page-link prev" href="2026-12-24.html">
+    <span class="link-caption">上一期</span>
+    <span class="link-text">← 2026-12-24 · 第 156 期</span>
+  </a>
+  <a class="page-link archive" href="../news.html">
+    <span class="link-caption">往期目录</span>
+    <span class="link-text">每日新闻列表</span>
+  </a>
+  <div class="page-link next disabled">
+    <span class="link-caption">下一期</span>
+    <span class="link-text">最新期 · 待发布 →</span>
+  </div>
+</nav>
+
+<footer class="site-footer">
+  <span>思考与记录 · 每日新闻</span>
+  <a href="../index.html">返回首页</a>
+</footer>
+
+</body>
+</html>
