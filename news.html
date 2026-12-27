@@ -66,6 +66,9 @@
     gap: 16px;
   }
   .site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-size: 16pt;
     font-weight: 500;
     color: var(--near-black);
@@ -230,7 +233,10 @@
 
   <!-- SITE HEADER -->
   <header class="site-header">
-    <a class="site-brand" href="index.html">思考与记录</a>
+    <a class="site-brand" href="index.html">
+      <img src="favicon.svg" alt="" width="24" height="24">
+      思考与记录
+    </a>
     <nav class="nav-links">
       <a class="nav-link" href="index.html">全部</a>
       <a class="nav-link" href="index.html#essays">个人随笔</a>
