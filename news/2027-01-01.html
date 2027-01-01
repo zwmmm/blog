@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>极客前沿纪事报 · 2027-01-01 · 第 164 期</title>
+<meta name="author" content="Kami">
+<meta name="description" content="River-1-Base 发布百万词元上下文的基础模型权重，Grok 5 开放测试申请。Qwen Code 调整 SDK 的默认权限，SkyCUA-27B 公开界面操作模型。还有可用语音控制 Mac 的 VoiceDive，以及能在浏览器离线运行的绿豆 TTS。">
+<meta name="keywords" content="每日新闻, Apple, 大模型, 智能体, AI编程, 独立开发, Kami">
+<meta name="generator" content="Kami">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<style>
+  @font-face {
+    font-family: "TsangerJinKai02";
+    src: url("https://cdn.jsdelivr.net/gh/tw93/Kami@main/assets/fonts/TsangerJinKai02-W04.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "TsangerJinKai02";
+    src: url("https://cdn.jsdelivr.net/gh/tw93/Kami@main/assets/fonts/TsangerJinKai02-W05.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --serif: "TsangerJinKai02", "Source Han Serif SC", "Source Han Serif CN", "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+    --sans: var(--serif);
+    --mono: "JetBrains Mono", "SF Mono", Consolas, "TsangerJinKai02", monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html, body {
+    background-color: var(--parchment);
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 11pt;
+    line-height: 1.55;
+    letter-spacing: 0.3pt;
+  }
+
+  body {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 36px 32px 80px 32px;
+  }
+
+  /* Top Navigation */
+  .top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 0.5px solid var(--border);
+    font-size: 9.5pt;
+  }
+  .back-link {
+    color: var(--stone);
+    text-decoration: none;
+  }
+  .back-link:hover {
+    color: var(--brand);
+    text-decoration: underline;
+  }
+  .site-title {
+    color: var(--dark-warm);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  /* Masthead */
+  .masthead {
+    margin-bottom: 24px;
+  }
+  .masthead-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 9pt;
+    color: var(--brand);
+    letter-spacing: 1.5pt;
+    font-weight: 500;
+    margin-bottom: 8px;
+    font-family: var(--mono);
+  }
+  .masthead-title {
+    font-size: 25pt;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--near-black);
+    margin-bottom: 12px;
+    letter-spacing: 0.5pt;
+  }
+  .masthead-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 9.5pt;
+    color: var(--stone);
+    padding: 8px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 0.5px solid var(--border-soft);
+  }
+  .masthead-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .issue-badge {
+    background: var(--tag-bg);
+    color: var(--brand);
+    padding: 1px 7px;
+    border-radius: 3px;
+    font-size: 8.5pt;
+    font-weight: 500;
+  }
+
+  /* Editorial Lead */
+  .editorial-lead {
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--brand);
+    border-radius: 4px;
+    padding: 18px 22px;
+    margin: 28px 0 32px 0;
+  }
+  .lead-header {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .lead-label {
+    font-size: 10pt;
+    font-weight: 500;
+    color: var(--brand);
+    letter-spacing: 0.8pt;
+  }
+  .lead-sub {
+    font-size: 8pt;
+    color: var(--stone);
+    font-family: var(--mono);
+    letter-spacing: 1pt;
+  }
+  .lead-text {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    line-height: 1.55;
+    margin: 0;
+    text-align: justify;
+  }
+
+  /* Quick Table of Contents */
+  .quick-index {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 24px;
+    margin-bottom: 36px;
+  }
+  .index-caption {
+    font-size: 9pt;
+    font-weight: 500;
+    color: var(--olive);
+    letter-spacing: 1pt;
+    margin-bottom: 12px;
+  }
+  .index-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 10px 20px;
+  }
+  .index-link {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    color: var(--dark-warm);
+    text-decoration: none;
+    font-size: 9.5pt;
+    line-height: 1.45;
+  }
+  .index-link:hover {
+    color: var(--brand);
+  }
+  .index-num {
+    font-family: var(--mono);
+    font-size: 8.5pt;
+    color: var(--brand);
+    font-weight: 500;
+  }
+
+  /* Editorial Digest Stream */
+  .digest-stream {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .digest-entry {
+    padding-bottom: 36px;
+    margin-bottom: 38px;
+    border-bottom: 0.5px solid var(--border-soft);
+  }
+  .digest-entry:last-child {
+    border-bottom: none;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+  }
+
+  .entry-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .entry-num {
+    font-family: var(--mono);
+    font-size: 13pt;
+    font-weight: 500;
+    color: var(--brand);
+    line-height: 1;
+  }
+  .tag-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    background: var(--tag-bg);
+    color: var(--brand);
+    font-size: 8pt;
+    font-weight: 500;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-family: var(--mono);
+  }
+
+  .entry-title {
+    font-size: 15pt;
+    font-weight: 500;
+    color: var(--near-black);
+    line-height: 1.35;
+    margin-bottom: 12px;
+  }
+  .entry-title a {
+    color: var(--near-black);
+    text-decoration: none;
+  }
+  .entry-title a:hover {
+    color: var(--brand);
+    text-decoration: underline;
+  }
+
+  .entry-body {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.55;
+    margin-bottom: 16px;
+    text-align: justify;
+  }
+
+  .entry-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 8.5pt;
+    color: var(--stone);
+    padding-top: 10px;
+    border-top: 0.5px dashed var(--border-soft);
+  }
+  .source-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .source-label {
+    color: var(--olive);
+    font-weight: 500;
+  }
+  .source-link {
+    color: var(--brand);
+    text-decoration: none;
+    font-family: var(--mono);
+  }
+  .source-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Issue Navigation Footer */
+  .issue-pagination {
+    margin-top: 48px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 0.5px solid var(--border-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 9.5pt;
+  }
+  .page-link {
+    color: var(--brand);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .page-link:hover {
+    text-decoration: underline;
+  }
+  .page-link.archive {
+    text-align: center;
+    color: var(--dark-warm);
+  }
+  .page-link.archive:hover {
+    color: var(--brand);
+  }
+  .page-link.next {
+    text-align: right;
+  }
+  .page-link.disabled {
+    color: var(--stone);
+    cursor: default;
+    text-decoration: none;
+  }
+  .link-caption {
+    font-size: 8pt;
+    color: var(--stone);
+    font-family: var(--mono);
+    text-transform: uppercase;
+  }
+  .link-text {
+    font-size: 9.5pt;
+    font-weight: 500;
+  }
+
+  /* Site Footer */
+  .site-footer {
+    margin-top: 36px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9pt;
+    color: var(--stone);
+  }
+  .site-footer a {
+    color: var(--brand);
+    text-decoration: none;
+  }
+  .site-footer a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 24px 18px 60px 18px; }
+    .masthead-title { font-size: 20pt; }
+    .index-grid { grid-template-columns: 1fr; }
+    .entry-title { font-size: 13.5pt; }
+    .issue-pagination { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .page-link.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <a class="back-link" href="../news.html">← 每日新闻列表</a>
+  <a class="site-title" href="../index.html">思考与记录</a>
+</nav>
+
+<header class="masthead">
+  <div class="masthead-eyebrow">
+    <span>KAMI CHRONICLE</span>
+    <span>/</span>
+    <span>极客前沿纪事</span>
+  </div>
+  <h1 class="masthead-title">极客前沿纪事报 · <time datetime="2027-01-01" style="white-space: nowrap;">2027-01-01</time></h1>
+  <div class="masthead-bar">
+    <div class="masthead-left">
+      <span>2027 年 1 月 1 日</span>
+      <span>·</span>
+      <span class="issue-badge">第 164 期 · 晨报</span>
+    </div>
+    <span>共 6 条前沿动态</span>
+  </div>
+</header>
+
+<section class="editorial-lead">
+  <div class="lead-header">
+    <span class="lead-label">本期导读</span>
+    <span class="lead-sub">近 24 小时</span>
+  </div>
+  <p class="lead-text">
+    本期覆盖北京时间 12 月 31 日 09:00 至 1 月 1 日 09:00。River-1-Base 发布百万词元上下文的基础模型权重，Grok 5 开放测试申请。Qwen Code 调整 SDK 的默认权限，SkyCUA-27B 公开界面操作模型。还有可用语音控制 Mac 的 VoiceDive，以及能在浏览器离线运行的绿豆 TTS。
+  </p>
+</section>
+
+<nav class="quick-index">
+  <div class="index-caption">本期导读目录</div>
+  <div class="index-grid">
+    <a class="index-link" href="#item-1">
+      <span class="index-num">01</span>
+      <span>River-1-Base 公开权重，原生支持百万词元上下文</span>
+    </a>
+    <a class="index-link" href="#item-2">
+      <span class="index-num">02</span>
+      <span>Grok 5 开放测试申请，面向编程与工程任务</span>
+    </a>
+    <a class="index-link" href="#item-3">
+      <span class="index-num">03</span>
+      <span>Qwen Code 0.35.1 调整 SDK 会话的默认权限</span>
+    </a>
+    <a class="index-link" href="#item-4">
+      <span class="index-num">04</span>
+      <span>SkyCUA-27B 放出权重，常规界面操作走单次推理</span>
+    </a>
+    <a class="index-link" href="#item-5">
+      <span class="index-num">05</span>
+      <span>VoiceDive 用语音操作 Mac，可把指令交给编程智能体</span>
+    </a>
+    <a class="index-link" href="#item-6">
+      <span class="index-num">06</span>
+      <span>绿豆 TTS 用约 89 KB 的模型在浏览器离线合成中文</span>
+    </a>
+  </div>
+</nav>
+
+<main class="digest-stream">
+
+  <article class="digest-entry" id="item-1">
+    <div class="entry-header">
+      <span class="entry-num">01</span>
+      <div class="tag-group">
+        <span class="tag">大模型</span>
+      </div>
+    </div>
+    <h2 class="entry-title">
+      <a href="https://river.ai/river-1-base" target="_blank" rel="noopener">River-1-Base 公开权重，原生支持百万词元上下文</a>
+    </h2>
+    <p class="entry-body">
+      River AI 发布混合专家基础模型 River-1-Base，总参数量为 2.66 万亿，每个词元激活 528 亿参数。团队称，模型在 2304 块 NVIDIA GB300 上完成预训练，训练使用了 15.42 万亿词元。Hugging Face 提供权重和参考实现，这一版适合做文本续写或后训练，尚未经过指令微调。
+    </p>
+    <div class="entry-footer">
+      <div class="source-meta">
+        <span class="source-label">信源：</span>
+        <a class="source-link" href="https://river.ai/river-1-base" target="_blank" rel="noopener">River AI 发布公告 ↗</a>
+        <a class="source-link" href="https://huggingface.co/riverai-org/River-1-Base" target="_blank" rel="noopener">Hugging Face 权重与模型卡 ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="digest-entry" id="item-2">
+    <div class="entry-header">
+      <span class="entry-num">02</span>
+      <div class="tag-group">
+        <span class="tag">大模型</span>
+        <span class="tag">AI编程</span>
+      </div>
+    </div>
+    <h2 class="entry-title">
+      <a href="https://spacexsi.com/news/grok-5" target="_blank" rel="noopener">Grok 5 开放测试申请，面向编程与工程任务</a>
+    </h2>
+    <p class="entry-body">
+      SpaceX Super Intelligence 公布 Grok 5 测试版并开放申请，企业客户可联系客户团队获取测试资格。发布页展示了车辆仿真和代码任务的演示，也列出官方评测。公告称测试期间 API 价格为标准价的一半，百万词元长上下文计划在测试结束后提供。
+    </p>
+    <div class="entry-footer">
+      <div class="source-meta">
+        <span class="source-label">信源：</span>
+        <a class="source-link" href="https://spacexsi.com/news/grok-5" target="_blank" rel="noopener">Grok 5 公告、演示与测试申请 ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="digest-entry" id="item-3">
+    <div class="entry-header">
+      <span class="entry-num">03</span>
+      <div class="tag-group">
+        <span class="tag">AI编程</span>
+        <span class="tag">智能体</span>
+      </div>
+    </div>
+    <h2 class="entry-title">
+      <a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1" target="_blank" rel="noopener">Qwen Code 0.35.1 调整 SDK 会话的默认权限</a>
+    </h2>
+    <p class="entry-body">
+      在支持该设置的 CLI 上，TypeScript 和 Python SDK 的流式 JSON 会话默认采用询问权限模式，调用方显式设置的权限仍优先。终端的自动模式会跳过对常规本地读取、搜索等操作的询问。受信任的本地工作区还可以在会话概览中查看运行中的任务，并在确认后停止它们。
+    </p>
+    <div class="entry-footer">
+      <div class="source-meta">
+        <span class="source-label">信源：</span>
+        <a class="source-link" href="https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1" target="_blank" rel="noopener">Qwen Code 版本说明 ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="digest-entry" id="item-4">
+    <div class="entry-header">
+      <span class="entry-num">04</span>
+      <div class="tag-group">
+        <span class="tag">智能体</span>
+        <span class="tag">大模型</span>
+      </div>
+    </div>
+    <h2 class="entry-title">
+      <a href="https://github.com/Accio-org/SkyCUA" target="_blank" rel="noopener">SkyCUA-27B 放出权重，常规界面操作走单次推理</a>
+    </h2>
+    <p class="entry-body">
+      SkyCUA-27B 接收屏幕截图，用一次前向计算预测常规的图形界面操作。碰到复杂步骤时，同一个模型可以先生成简短计划，再交给快速路径继续处理。模型服务只返回建议动作，执行动作和提供下一张截图由客户端负责。
+    </p>
+    <div class="entry-footer">
+      <div class="source-meta">
+        <span class="source-label">信源：</span>
+        <a class="source-link" href="https://github.com/Accio-org/SkyCUA" target="_blank" rel="noopener">SkyCUA 项目和运行说明 ↗</a>
+        <a class="source-link" href="https://huggingface.co/Accio-Lab/SkyCUA-27B" target="_blank" rel="noopener">Hugging Face 权重与模型卡 ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="digest-entry" id="item-5">
+    <div class="entry-header">
+      <span class="entry-num">05</span>
+      <div class="tag-group">
+        <span class="tag">Apple</span>
+        <span class="tag">智能体</span>
+        <span class="tag">独立开发</span>
+      </div>
+    </div>
+    <h2 class="entry-title">
+      <a href="https://github.com/KinGao294/voicedive/releases/tag/v0.1.2" target="_blank" rel="noopener">VoiceDive 用语音操作 Mac，可把指令交给编程智能体</a>
+    </h2>
+    <p class="entry-body">
+      VoiceDive 用 Swift 编写，首批安装包面向运行 macOS 26 或更新版本的 Apple 芯片 Mac。按下快捷键后，可以用语音打开应用和操作窗口，也能把说出的指令送进 Codex、Claude Code 等工具。语音回复由本机合成，模型调用需要配置自己的 OpenRouter 账户。
+    </p>
+    <div class="entry-footer">
+      <div class="source-meta">
+        <span class="source-label">信源：</span>
+        <a class="source-link" href="https://github.com/KinGao294/voicedive/releases/tag/v0.1.2" target="_blank" rel="noopener">VoiceDive 发行版与下载 ↗</a>
+        <a class="source-link" href="https://github.com/KinGao294/voicedive" target="_blank" rel="noopener">VoiceDive 源码与界面演示 ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="digest-entry" id="item-6">
+    <div class="entry-header">
+      <span class="entry-num">06</span>
+      <div class="tag-group">
+        <span class="tag">独立开发</span>
+      </div>
+    </div>
+    <h2 class="entry-title">
+      <a href="https://github.com/di404/lvdou-tts" target="_blank" rel="noopener">绿豆 TTS 用约 89 KB 的模型在浏览器离线合成中文</a>
+    </h2>
+    <p class="entry-body">
+      绿豆 TTS 的语音权重为 89,163 字节，汉字转拼音另外使用约 10 KB 的模型，合成通过 WebAssembly 在浏览器内执行。演示页可以调整音高和语速。仓库也提供接受拼音输入并输出 WAV 的命令行版本，以及自动评测的数据和方法。
+    </p>
+    <div class="entry-footer">
+      <div class="source-meta">
+        <span class="source-label">信源：</span>
+        <a class="source-link" href="https://github.com/di404/lvdou-tts" target="_blank" rel="noopener">绿豆 TTS 代码、模型与评测 ↗</a>
+        <a class="source-link" href="https://di404.github.io/lvdou-tts/" target="_blank" rel="noopener">浏览器试听演示 ↗</a>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<nav class="issue-pagination">
+  <a class="page-link prev" href="2026-12-31.html">
+    <span class="link-caption">上一期</span>
+    <span class="link-text">← 2026-12-31 · 第 163 期</span>
+  </a>
+  <a class="page-link archive" href="../news.html">
+    <span class="link-caption">往期目录</span>
+    <span class="link-text">每日新闻列表</span>
+  </a>
+  <div class="page-link next disabled">
+    <span class="link-caption">下一期</span>
+    <span class="link-text">已到最新一期</span>
+  </div>
+</nav>
+
+<footer class="site-footer">
+  <span>思考与记录 · 每日新闻</span>
+  <a href="../index.html">返回首页</a>
+</footer>
+
+</body>
+</html>
